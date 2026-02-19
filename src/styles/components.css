@@ -1,0 +1,911 @@
+:root {
+  --bg-navy: hsl(222, 47%, 11%);
+  --gold: hsl(45, 93%, 58%);
+  --team-red: hsl(0, 72%, 51%);
+  --team-blue: hsl(217, 91%, 60%);
+  --strike-red: hsl(0, 85%, 45%);
+  --board-slot: hsl(222, 47%, 18%);
+  --text-muted: hsl(0, 0%, 60%);
+}
+
+/* Game Board */
+.game-board {
+  width: 100%;
+  max-width: 1400px;
+  max-height: calc(100vh - 20px);
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  align-items: center;
+  overflow: hidden;
+}
+
+/* Score Bar (Top) */
+.score-bar {
+  width: 100%;
+  display: flex;
+  gap: 10px;
+  align-items: center;
+  margin-bottom: 5px;
+}
+
+.score-board {
+  display: flex;
+  gap: 10px;
+  width: auto;
+  flex: 0 0 auto;
+}
+
+.team-score {
+  flex: 0 0 auto;
+  width: 450px;
+  padding: 8px 12px;
+  border-radius: 10px;
+  text-align: center;
+  transition: all 0.3s;
+  border: 2px solid transparent;
+  position: relative;
+  min-height: 55px;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+}
+
+.team-score.team1 {
+  background: var(--team-red);
+  box-shadow: 0 0 10px rgba(220, 53, 69, 0.3);
+}
+
+.team-score.team2 {
+  background: var(--team-blue);
+  box-shadow: 0 0 10px rgba(33, 150, 243, 0.3);
+}
+
+.team-score.active {
+  border-color: #fff;
+  box-shadow: 0 0 15px rgba(255, 255, 255, 0.5), 
+              0 0 8px rgba(255, 255, 255, 0.3);
+  transform: scale(1.02);
+}
+
+.team-name {
+  font-family: 'Oswald', sans-serif;
+  font-size: 0.85rem;
+  font-weight: 600;
+  margin-bottom: 2px;
+  letter-spacing: 0.05em;
+}
+
+.team-points {
+  font-family: 'Bebas Neue', sans-serif;
+  font-size: 1.8rem;
+  color: var(--gold);
+  text-shadow: 0 0 8px rgba(255, 193, 7, 0.5), 0 0 15px rgba(255, 193, 7, 0.3);
+  line-height: 1;
+}
+
+.round-score-indicator {
+  font-family: 'Oswald', sans-serif;
+  font-size: 0.65rem;
+  color: rgba(255, 255, 255, 0.8);
+  margin-top: 2px;
+  letter-spacing: 0.05em;
+}
+
+.strikes-bar {
+  display: flex;
+  gap: 6px;
+  align-items: center;
+  padding: 8px 12px;
+  background: rgba(255, 255, 255, 0.05);
+  border-radius: 8px;
+  border: 2px solid rgba(255, 255, 255, 0.1);
+}
+
+.strikes-label {
+  font-family: 'Oswald', sans-serif;
+  font-size: 0.75rem;
+  font-weight: 600;
+  letter-spacing: 0.05em;
+  color: var(--text-muted);
+}
+
+.strikes-icons {
+  display: flex;
+  gap: 6px;
+}
+
+.strike-box {
+  width: 32px;
+  height: 32px;
+  background: rgba(255, 255, 255, 0.1);
+  border: 2px solid rgba(255, 255, 255, 0.2);
+  border-radius: 6px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: all 0.3s;
+}
+
+.strike-box.active {
+  background: var(--strike-red);
+  border-color: var(--strike-red);
+  box-shadow: 0 0 20px rgba(220, 53, 69, 0.6);
+  animation: strikePop 0.3s ease-out;
+}
+
+.strike-box.active::before {
+  content: '✗';
+  font-family: 'Bebas Neue', sans-serif;
+  font-size: 1.5rem;
+  color: #fff;
+}
+
+@keyframes strikePop {
+  0% {
+    transform: scale(3);
+    opacity: 0;
+  }
+  100% {
+    transform: scale(1);
+    opacity: 1;
+  }
+}
+
+/* Round Indicator */
+.round-indicator {
+  font-family: 'Oswald', sans-serif;
+  font-size: 0.85rem;
+  font-weight: 500;
+  text-align: center;
+  color: var(--text-muted);
+  letter-spacing: 0.1em;
+  padding: 4px 0;
+}
+
+/* Question Display */
+.question-display {
+  background: rgba(255, 255, 255, 0.05);
+  padding: 15px 20px;
+  border-radius: 12px;
+  text-align: center;
+  width: 100%;
+  max-width: 1200px;
+  backdrop-filter: blur(20px);
+  box-shadow: 
+    0 4px 16px rgba(0, 0, 0, 0.4),
+    inset 0 0 30px rgba(255, 193, 7, 0.1);
+  border: 2px solid var(--gold);
+}
+
+.question-text {
+  font-family: 'Bebas Neue', sans-serif;
+  font-size: 1.8rem;
+  line-height: 1.2;
+  color: var(--gold);
+  text-shadow: 0 0 8px rgba(255, 193, 7, 0.5), 0 0 15px rgba(255, 193, 7, 0.3);
+  letter-spacing: 0.05em;
+}
+
+/* Answer Board - 2 Column Grid */
+.answer-board {
+  width: 100%;
+  max-width: 1200px;
+}
+
+.answers-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 10px;
+  margin-bottom: 10px;
+}
+
+.answer-slot {
+  background: var(--board-slot);
+  border: 2px solid rgba(255, 255, 255, 0.1);
+  border-radius: 10px;
+  padding: 12px 15px;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  cursor: pointer;
+  transition: all 0.3s;
+  min-height: 55px;
+  position: relative;
+}
+
+.answer-slot.hidden {
+  border-color: rgba(255, 255, 255, 0.2);
+}
+
+.answer-slot.hidden:hover {
+  border-color: var(--gold);
+  box-shadow: 0 0 8px rgba(255, 193, 7, 0.2);
+  transform: translateY(-2px);
+}
+
+.answer-slot.hidden::after {
+  content: '—';
+  position: absolute;
+  right: 20px;
+  font-family: 'Bebas Neue', sans-serif;
+  font-size: 2rem;
+  color: rgba(255, 255, 255, 0.2);
+}
+
+.answer-slot.revealed {
+  background: linear-gradient(135deg, rgba(76, 175, 80, 0.2), rgba(56, 142, 60, 0.2));
+  border-color: var(--gold);
+  box-shadow: 0 0 12px rgba(255, 193, 7, 0.3);
+  animation: revealAnswer 0.6s ease-out;
+}
+
+@keyframes revealAnswer {
+  0% {
+    transform: scale(0.95);
+    opacity: 0.7;
+    filter: brightness(0.5);
+  }
+  50% {
+    transform: scale(1.05);
+    filter: brightness(1.5);
+  }
+  100% {
+    transform: scale(1);
+    opacity: 1;
+    filter: brightness(1);
+  }
+}
+
+.answer-number {
+  font-family: 'Bebas Neue', sans-serif;
+  font-size: 1.5rem;
+  color: var(--gold);
+  min-width: 35px;
+  text-align: center;
+  text-shadow: 0 0 10px rgba(255, 193, 7, 0.6);
+}
+
+.answer-content {
+  flex: 1;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 12px;
+}
+
+.answer-text {
+  font-family: 'Oswald', sans-serif;
+  font-size: 1.1rem;
+  font-weight: 600;
+  flex: 1;
+  letter-spacing: 0.05em;
+}
+
+.answer-points {
+  font-family: 'Bebas Neue', sans-serif;
+  font-size: 1.8rem;
+  color: var(--gold);
+  text-shadow: 0 0 8px rgba(255, 193, 7, 0.5), 0 0 15px rgba(255, 193, 7, 0.3);
+  min-width: 60px;
+  text-align: right;
+}
+
+.answer-hidden {
+  display: none;
+}
+
+/* Host Controls */
+.host-controls {
+  display: flex;
+  gap: 8px;
+  flex-wrap: wrap;
+  justify-content: center;
+  margin-top: 8px;
+}
+
+.control-btn {
+  padding: 8px 16px;
+  font-family: 'Oswald', sans-serif;
+  font-size: 0.85rem;
+  font-weight: 600;
+  border: 2px solid;
+  border-radius: 8px;
+  cursor: pointer;
+  transition: all 0.3s;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  background: transparent;
+  color: #fff;
+}
+
+.control-btn:hover {
+  transform: scale(1.05);
+}
+
+.control-btn:active {
+  transform: scale(0.95);
+}
+
+.strike-btn {
+  border-color: var(--strike-red);
+  color: var(--strike-red);
+}
+
+.strike-btn:hover {
+  background: var(--strike-red);
+  color: #fff;
+  box-shadow: 0 0 20px rgba(220, 53, 69, 0.6);
+}
+
+.switch-team-btn {
+  border-color: rgba(255, 255, 255, 0.5);
+  color: rgba(255, 255, 255, 0.8);
+}
+
+.switch-team-btn:hover {
+  background: rgba(255, 255, 255, 0.1);
+  border-color: #fff;
+  color: #fff;
+}
+
+.award-points-btn {
+  border-color: var(--gold);
+  color: var(--gold);
+}
+
+.award-points-btn:hover {
+  background: var(--gold);
+  color: var(--bg-navy);
+  box-shadow: 0 0 20px rgba(255, 193, 7, 0.6);
+}
+
+.next-round-btn,
+.fast-money-btn {
+  background: var(--gold);
+  border-color: var(--gold);
+  color: var(--bg-navy);
+  font-weight: 700;
+}
+
+.next-round-btn:hover,
+.fast-money-btn:hover {
+  box-shadow: 0 0 30px rgba(255, 193, 7, 0.8);
+  transform: scale(1.08);
+}
+
+.start-game-btn,
+.start-fast-money-btn {
+  background: var(--gold);
+  border-color: var(--gold);
+  color: var(--bg-navy);
+  padding: 12px 30px;
+  font-size: 1.1rem;
+  font-weight: 700;
+}
+
+.start-game-btn:hover,
+.start-fast-money-btn:hover {
+  box-shadow: 0 0 40px rgba(255, 193, 7, 0.8);
+  transform: scale(1.1);
+}
+
+/* Fast Money */
+.fast-money {
+  width: 100%;
+  max-width: 1000px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 30px;
+}
+
+.fast-money-intro {
+  text-align: center;
+  background: rgba(255, 255, 255, 0.05);
+  padding: 30px;
+  border-radius: 15px;
+  backdrop-filter: blur(20px);
+  border: 2px solid var(--gold);
+  box-shadow: 
+    0 4px 16px rgba(0, 0, 0, 0.4),
+    inset 0 0 30px rgba(255, 193, 7, 0.1);
+}
+
+.fast-money-intro h1 {
+  font-family: 'Bebas Neue', sans-serif;
+  font-size: 2.5rem;
+  margin-bottom: 15px;
+  color: var(--gold);
+  text-shadow: 0 0 8px rgba(255, 193, 7, 0.5), 0 0 15px rgba(255, 193, 7, 0.3);
+  letter-spacing: 0.1em;
+}
+
+.fast-money-intro h2 {
+  font-family: 'Oswald', sans-serif;
+  font-size: 1.3rem;
+  margin-bottom: 10px;
+  letter-spacing: 0.05em;
+}
+
+.fast-money-intro p {
+  font-family: 'Oswald', sans-serif;
+  font-size: 1rem;
+  margin-bottom: 20px;
+  color: var(--text-muted);
+  letter-spacing: 0.05em;
+}
+
+.fast-money-header {
+  width: 100%;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  background: rgba(255, 255, 255, 0.05);
+  padding: 15px 20px;
+  border-radius: 12px;
+  backdrop-filter: blur(20px);
+  border: 2px solid rgba(255, 255, 255, 0.1);
+}
+
+.fast-money-header h1 {
+  font-family: 'Bebas Neue', sans-serif;
+  font-size: 1.8rem;
+  color: var(--gold);
+  text-shadow: 0 0 15px rgba(255, 193, 7, 0.8);
+  letter-spacing: 0.1em;
+}
+
+.timer-display {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 10px;
+}
+
+.timer {
+  font-family: 'Bebas Neue', sans-serif;
+  font-size: 3rem;
+  color: var(--gold);
+  text-shadow: 0 0 8px rgba(255, 193, 7, 0.5), 0 0 15px rgba(255, 193, 7, 0.3);
+  transition: all 0.3s;
+  line-height: 1;
+}
+
+.timer.warning {
+  color: var(--strike-red);
+  text-shadow: 0 0 20px rgba(220, 53, 69, 0.8), 0 0 40px rgba(220, 53, 69, 0.4);
+  animation: timerPulse 1s infinite;
+}
+
+@keyframes timerPulse {
+  0%, 100% {
+    transform: scale(1);
+  }
+  50% {
+    transform: scale(1.1);
+  }
+}
+
+.timer-label {
+  font-family: 'Oswald', sans-serif;
+  font-size: 1rem;
+  font-weight: 600;
+  color: var(--text-muted);
+  letter-spacing: 0.1em;
+}
+
+.fast-money-questions {
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.fast-money-question {
+  background: rgba(255, 255, 255, 0.05);
+  padding: 15px;
+  border-radius: 12px;
+  backdrop-filter: blur(10px);
+  border: 2px solid rgba(255, 255, 255, 0.1);
+  transition: all 0.3s;
+}
+
+.fast-money-question.active {
+  border-color: var(--gold);
+  box-shadow: 0 0 30px rgba(255, 193, 7, 0.4);
+  background: rgba(255, 255, 255, 0.08);
+}
+
+.fast-money-question.completed {
+  opacity: 0.6;
+}
+
+.question-number {
+  font-family: 'Oswald', sans-serif;
+  font-size: 0.9rem;
+  font-weight: 600;
+  color: var(--gold);
+  margin-bottom: 8px;
+  letter-spacing: 0.05em;
+}
+
+.fast-money-question .question-text {
+  font-family: 'Oswald', sans-serif;
+  font-size: 1.1rem;
+  margin-bottom: 12px;
+  text-align: left;
+  color: #fff;
+  letter-spacing: 0.05em;
+}
+
+.fast-money-input {
+  width: 100%;
+  padding: 10px;
+  font-family: 'Oswald', sans-serif;
+  font-size: 1rem;
+  border: 2px solid rgba(255, 255, 255, 0.2);
+  border-radius: 8px;
+  background: rgba(255, 255, 255, 0.1);
+  color: #fff;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  transition: all 0.3s;
+}
+
+.fast-money-input:focus {
+  outline: none;
+  border-color: var(--gold);
+  box-shadow: 0 0 15px rgba(255, 193, 7, 0.3);
+  background: rgba(255, 255, 255, 0.15);
+}
+
+.fast-money-input:disabled {
+  background: rgba(255, 255, 255, 0.05);
+  cursor: not-allowed;
+  opacity: 0.6;
+}
+
+.answer-score {
+  margin-top: 8px;
+  font-family: 'Bebas Neue', sans-serif;
+  font-size: 1.3rem;
+  color: var(--gold);
+  text-shadow: 0 0 10px rgba(255, 193, 7, 0.6);
+}
+
+.fast-money-controls {
+  display: flex;
+  justify-content: center;
+  margin-top: 20px;
+}
+
+.submit-fast-money-btn {
+  background: var(--gold);
+  border-color: var(--gold);
+  color: var(--bg-navy);
+  padding: 15px 40px;
+  font-weight: 700;
+}
+
+.fast-money-results {
+  width: 100%;
+  background: rgba(255, 255, 255, 0.05);
+  padding: 25px;
+  border-radius: 15px;
+  backdrop-filter: blur(20px);
+  border: 2px solid var(--gold);
+  box-shadow: 
+    0 4px 16px rgba(0, 0, 0, 0.4),
+    inset 0 0 30px rgba(255, 193, 7, 0.1);
+}
+
+.fast-money-results h2 {
+  font-family: 'Bebas Neue', sans-serif;
+  font-size: 2rem;
+  text-align: center;
+  margin-bottom: 20px;
+  color: var(--gold);
+  text-shadow: 0 0 15px rgba(255, 193, 7, 0.8);
+  letter-spacing: 0.1em;
+}
+
+.results-summary {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.result-item {
+  background: rgba(255, 255, 255, 0.05);
+  padding: 12px;
+  border-radius: 8px;
+  border: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+.result-question {
+  font-family: 'Oswald', sans-serif;
+  font-size: 1rem;
+  font-weight: 600;
+  margin-bottom: 6px;
+  letter-spacing: 0.05em;
+}
+
+.result-answer {
+  font-family: 'Oswald', sans-serif;
+  font-size: 0.85rem;
+  margin-bottom: 4px;
+  color: var(--text-muted);
+  letter-spacing: 0.05em;
+}
+
+.result-points {
+  font-family: 'Bebas Neue', sans-serif;
+  font-size: 1.5rem;
+}
+
+.result-points.correct {
+  color: var(--gold);
+  text-shadow: 0 0 15px rgba(255, 193, 7, 0.6);
+}
+
+.result-points.incorrect {
+  color: var(--strike-red);
+}
+
+.total-fast-money-score {
+  font-family: 'Bebas Neue', sans-serif;
+  font-size: 2rem;
+  text-align: center;
+  margin: 20px 0;
+  padding: 20px;
+  background: rgba(255, 193, 7, 0.1);
+  border-radius: 12px;
+  border: 2px solid var(--gold);
+  color: var(--gold);
+  text-shadow: 0 0 8px rgba(255, 193, 7, 0.5), 0 0 15px rgba(255, 193, 7, 0.3);
+  letter-spacing: 0.1em;
+}
+
+.final-scores {
+  display: flex;
+  justify-content: space-around;
+  margin: 20px 0;
+  gap: 15px;
+}
+
+.final-score {
+  flex: 1;
+  background: rgba(255, 255, 255, 0.05);
+  padding: 20px;
+  border-radius: 12px;
+  text-align: center;
+  border: 2px solid rgba(255, 255, 255, 0.1);
+}
+
+.final-score .team-name {
+  font-family: 'Oswald', sans-serif;
+  font-size: 1.1rem;
+  font-weight: 600;
+  margin-bottom: 10px;
+  letter-spacing: 0.05em;
+}
+
+.final-score .team-points {
+  font-family: 'Bebas Neue', sans-serif;
+  font-size: 2.5rem;
+  color: var(--gold);
+  text-shadow: 0 0 15px rgba(255, 193, 7, 0.8);
+}
+
+.winner-announcement {
+  text-align: center;
+  margin: 20px 0;
+  padding: 25px;
+  background: linear-gradient(135deg, rgba(255, 193, 7, 0.2), rgba(255, 193, 7, 0.1));
+  border-radius: 15px;
+  border: 2px solid var(--gold);
+  box-shadow: 0 0 30px rgba(255, 193, 7, 0.4);
+}
+
+.winner-announcement h1 {
+  font-family: 'Bebas Neue', sans-serif;
+  font-size: 2.5rem;
+  color: var(--gold);
+  text-shadow: 0 0 20px rgba(255, 193, 7, 0.8), 0 0 40px rgba(255, 193, 7, 0.4);
+  letter-spacing: 0.1em;
+}
+
+.finish-game-btn {
+  background: var(--gold);
+  border-color: var(--gold);
+  color: var(--bg-navy);
+  padding: 12px 30px;
+  font-size: 1rem;
+  font-weight: 700;
+}
+
+/* Round Transition */
+.round-transition {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background: var(--bg-navy);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 1000;
+  animation: fadeIn 0.5s ease-in;
+}
+
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+.round-transition-content {
+  text-align: center;
+  position: relative;
+}
+
+.round-transition-title {
+  font-family: 'Bebas Neue', sans-serif;
+  font-size: 5rem;
+  color: var(--gold);
+  text-shadow: 0 0 20px rgba(255, 193, 7, 0.8), 0 0 40px rgba(255, 193, 7, 0.4);
+  letter-spacing: 0.15em;
+  animation: scaleIn 0.6s ease-out;
+}
+
+.round-transition-subtitle {
+  font-family: 'Oswald', sans-serif;
+  font-size: 1.5rem;
+  color: var(--text-muted);
+  letter-spacing: 0.1em;
+  margin-top: 15px;
+  animation: scaleIn 0.6s ease-out 0.2s both;
+}
+
+@keyframes scaleIn {
+  from {
+    transform: scale(0.5);
+    opacity: 0;
+  }
+  to {
+    transform: scale(1);
+    opacity: 1;
+  }
+}
+
+.round-transition-glow {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  width: 300px;
+  height: 300px;
+  background: radial-gradient(circle, rgba(255, 193, 7, 0.2) 0%, transparent 70%);
+  border-radius: 50%;
+  animation: pulseGlow 2s ease-in-out infinite;
+  z-index: -1;
+}
+
+@keyframes pulseGlow {
+  0%, 100% {
+    transform: translate(-50%, -50%) scale(1);
+    opacity: 0.5;
+  }
+  50% {
+    transform: translate(-50%, -50%) scale(1.2);
+    opacity: 0.8;
+  }
+}
+
+/* Game Over */
+.game-over {
+  width: 100%;
+  min-height: 100vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 20px;
+}
+
+.game-over-content {
+  display: flex;
+  flex-direction: column;
+  gap: 30px;
+  align-items: center;
+}
+
+/* Fast Money Answer Buttons */
+.fast-money-answer-buttons {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  margin-top: 10px;
+}
+
+.fast-money-answer-btn {
+  padding: 8px 12px;
+  font-family: 'Oswald', sans-serif;
+  font-size: 0.85rem;
+  font-weight: 600;
+  border: 2px solid rgba(255, 255, 255, 0.2);
+  border-radius: 6px;
+  background: rgba(255, 255, 255, 0.05);
+  color: #fff;
+  cursor: pointer;
+  transition: all 0.3s;
+  text-align: left;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+}
+
+.fast-money-answer-btn:hover:not(:disabled) {
+  border-color: var(--gold);
+  background: rgba(255, 193, 7, 0.1);
+  transform: translateX(5px);
+}
+
+.fast-money-answer-btn.selected {
+  border-color: var(--gold);
+  background: rgba(255, 193, 7, 0.2);
+  box-shadow: 0 0 15px rgba(255, 193, 7, 0.4);
+}
+
+.fast-money-answer-btn:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+.fast-money-answer-btn.no-match {
+  border-color: var(--strike-red);
+  color: var(--strike-red);
+}
+
+.fast-money-answer-btn.no-match:hover:not(:disabled) {
+  background: rgba(220, 53, 69, 0.1);
+  border-color: var(--strike-red);
+}
+
+/* Responsive Design */
+@media (max-width: 768px) {
+  .answers-grid {
+    grid-template-columns: 1fr;
+  }
+  
+  .score-board {
+    flex-direction: column;
+  }
+  
+  .score-bar {
+    flex-direction: column;
+  }
+  
+  .host-controls {
+    flex-direction: column;
+  }
+  
+  .control-btn {
+    width: 100%;
+  }
+  
+  .question-text {
+    font-size: 2rem;
+  }
+  
+  .answer-text {
+    font-size: 1.4rem;
+  }
+  
+  .answer-points {
+    font-size: 2.5rem;
+  }
+}
